@@ -43,6 +43,13 @@ jobs:
           php_version: ${{ matrix.php }}
           command: audit
 
+      - name: Install integration server dependencies
+        if: matrix.php != '8.3'
+        uses: php-actions/composer@v6
+        with:
+          php_version: ${{ matrix.php }}
+          working_dir: server
+
       - name: Archive build
         run: mkdir /tmp/github-actions/ && tar --exclude=".git" -cvf /tmp/github-actions/build.tar ./
 
@@ -76,8 +83,18 @@ jobs:
         with:
           php_version: ${{ matrix.php }}
           php_extensions: xdebug pcntl
+          # The integration server requires PHP 8.4; the CLI supports 8.3.
+          args: ${{ matrix.php == '8.3' && '--testsuite main' || '' }}
           coverage_text: _coverage/coverage.txt
           coverage_clover: _coverage/clover.xml
+
+      - name: Server unit tests
+        if: matrix.php != '8.3'
+        uses: php-actions/phpunit@v4
+        with:
+          php_version: ${{ matrix.php }}
+          php_extensions: pcntl
+          configuration: server/phpunit.xml
 
       - name: Store coverage data
         uses: actions/upload-artifact@v7

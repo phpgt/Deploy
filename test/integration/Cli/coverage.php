@@ -24,5 +24,7 @@ register_shutdown_function(static function() use ($coverage, $directory):void {
 	if(!is_dir($directory)) {
 		mkdir($directory, 0700, true);
 	}
-	(new Clover())->process($coverage, "$directory/cli-" . bin2hex(random_bytes(8)) . ".xml");
+	$reportDirectory = "$directory/cli-" . bin2hex(random_bytes(8));
+	mkdir($reportDirectory, 0700);
+	(new Clover())->process($coverage, "$reportDirectory/clover.xml");
 });

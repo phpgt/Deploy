@@ -78,7 +78,7 @@ jobs:
         run: tar -xvf /tmp/github-actions/build.tar ./
 
       - name: Setup PHP for tests
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@d52fc211a0436f8839a587b3b5b8efddab4744ea # v2
         with:
           php-version: ${{ matrix.php }}
           extensions: pcntl
@@ -87,6 +87,7 @@ jobs:
       - name: PHP Unit tests
         env:
           XDEBUG_MODE: coverage
+          DEPLOY_CLI_COVERAGE_DIR: ${{ github.workspace }}/_coverage/subprocess
           PHPUNIT_SUITE: ${{ matrix.php == '8.3' && 'main' || 'main,integration' }}
         run: vendor/bin/phpunit --testsuite "$PHPUNIT_SUITE" --coverage-text=_coverage/coverage.txt --coverage-clover=_coverage/clover.xml
 
@@ -123,7 +124,7 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: ${{ github.repository }}
-          files: _coverage/clover.xml
+          directory: _coverage
 
   phpstan:
     runs-on: ubuntu-latest

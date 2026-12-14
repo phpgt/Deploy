@@ -49,6 +49,7 @@ jobs:
         with:
           php_version: ${{ matrix.php }}
           working_dir: server
+          php_extensions: pcntl
 
       - name: Archive build
         run: mkdir /tmp/github-actions/ && tar --exclude=".git" -cvf /tmp/github-actions/build.tar ./

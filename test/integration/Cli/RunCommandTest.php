@@ -463,8 +463,11 @@ class RunCommandTest extends TestCase {
 
 	/** @return array{int, string, string} */
 	private function runCliWithInput(string $input, string ...$arguments):array {
+		$coverageOptions = getenv("DEPLOY_CLI_COVERAGE_DIR")
+			? ["-d", "auto_prepend_file=" . __DIR__ . "/coverage.php"]
+			: [];
 		$process = proc_open(
-			[PHP_BINARY, __DIR__ . "/../../../bin/deploy", ...$arguments],
+			[PHP_BINARY, ...$coverageOptions, __DIR__ . "/../../../bin/deploy", ...$arguments],
 			[0 => ["pipe", "r"], 1 => ["pipe", "w"], 2 => ["pipe", "w"]],
 			$pipes,
 			"$this->directory/project",

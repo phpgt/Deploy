@@ -1,5 +1,5 @@
 <?php
-namespace App\Test\Integration;
+namespace App\Test;
 
 use App\ApplicationRepository;
 use PHPUnit\Framework\TestCase;

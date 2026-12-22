@@ -1,5 +1,5 @@
 <?php
-namespace GT\Deploy\Test\Integration;
+namespace GT\Deploy\Test;
 
 use GT\Deploy\ProjectConfiguration;
 use GT\Deploy\DeploymentEnvironment;

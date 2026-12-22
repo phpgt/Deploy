@@ -1,5 +1,5 @@
 <?php
-namespace App\Test\Integration;
+namespace App\Test;
 
 use App\SourceArchive;
 use PHPUnit\Framework\Attributes\DataProvider;

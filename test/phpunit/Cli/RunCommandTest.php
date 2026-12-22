@@ -1,8 +1,10 @@
 <?php
-namespace GT\Deploy\Test\Integration\Cli;
+namespace GT\Deploy\Test\Cli;
 
+use PHPUnit\Framework\Attributes\RequiresPhp;
 use PHPUnit\Framework\TestCase;
 
+#[RequiresPhp(">= 8.4.0")]
 class RunCommandTest extends TestCase {
 	private string $directory;
 	private string $server;

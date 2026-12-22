@@ -12,9 +12,6 @@
 		<testsuite name="main">
 			<directory>test/phpunit</directory>
 		</testsuite>
-		<testsuite name="integration">
-			<directory>test/integration</directory>
-		</testsuite>
 	</testsuites>
 	<source>
 		<include>

@@ -274,21 +274,21 @@ To test Compose, two independent application hostnames, updates, failed builds,
 service restarts and wildcard TLS with a test certificate, run:
 
 ```sh
-bash test/integration/compose.sh
-bash test/integration/compose.sh mysql
+bash test/docker/compose.sh
+bash test/docker/compose.sh mysql
 ```
 
 To exercise the entire CLI, HTTP and Docker worker flow, run:
 
 ```sh
-bash test/integration/http-docker.sh
+bash test/docker/http-docker.sh
 ```
 
 To test the Docker lifecycle directly against its isolated fixture, run:
 
 ```sh
-bash test/integration/run.sh sqlite
-bash test/integration/run.sh mysql
+bash test/docker/run.sh sqlite
+bash test/docker/run.sh mysql
 ```
 
 These tests build Docker images and exercise HTTP routing, assets, persistent

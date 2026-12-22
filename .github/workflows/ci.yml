@@ -77,23 +77,24 @@ jobs:
       - name: Extract build archive
         run: tar -xvf /tmp/github-actions/build.tar ./
 
-      - name: Setup PHP for tests
-        uses: shivammathur/setup-php@d52fc211a0436f8839a587b3b5b8efddab4744ea # v2
-        with:
-          php-version: ${{ matrix.php }}
-          extensions: pcntl
-          coverage: xdebug
-
       - name: PHP Unit tests
+        uses: php-actions/phpunit@v4
         env:
           XDEBUG_MODE: coverage
-          DEPLOY_CLI_COVERAGE_DIR: ${{ github.workspace }}/_coverage/subprocess
-          PHPUNIT_SUITE: ${{ matrix.php == '8.3' && 'main' || 'main,integration' }}
-        run: vendor/bin/phpunit --testsuite "$PHPUNIT_SUITE" --coverage-text=_coverage/coverage.txt --coverage-clover=_coverage/clover.xml
+          DEPLOY_CLI_COVERAGE_DIR: /app/_coverage/subprocess
+        with:
+          php_version: ${{ matrix.php }}
+          php_extensions: xdebug pcntl
+          coverage_text: _coverage/coverage.txt
+          coverage_clover: _coverage/clover.xml
 
       - name: Server unit tests
         if: matrix.php != '8.3'
-        run: vendor/bin/phpunit --configuration server/phpunit.xml
+        uses: php-actions/phpunit@v4
+        with:
+          php_version: ${{ matrix.php }}
+          php_extensions: pcntl
+          configuration: server/phpunit.xml
 
       - name: Store coverage data
         uses: actions/upload-artifact@v7
